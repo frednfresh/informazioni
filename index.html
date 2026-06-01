@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Nostro Menù</title>
+    <!-- Stile della libreria Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: sans-serif; }
+        .swiper { width: 100%; height: 100%; }
+        .swiper-slide { display: flex; justify-content: center; align-items: center; background: #000; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: contain; }
+        
+        /* Zone invisibili ma cliccabili ai lati dello schermo per girare pagina */
+        .nav-zone { position: absolute; top: 0; width: 40%; height: 100%; z-index: 10; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .nav-left { left: 0; }
+        .nav-right { right: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Le tue 8 immagini -->
+            <div class="swiper-slide"><img src="img/01.jpg" alt="Pagina 1"></div>
+            <div class="swiper-slide"><img src="img/02.jpg" alt="Pagina 2"></div>
+            <div class="swiper-slide"><img src="img/03.jpg" alt="Pagina 3"></div>
+            <div class="swiper-slide"><img src="img/04.jpg" alt="Pagina 4"></div>
+            <div class="swiper-slide"><img src="img/05.jpg" alt="Pagina 5"></div>
+            <div class="swiper-slide"><img src="img/06.jpg" alt="Pagina 6"></div>
+            <div class="swiper-slide"><img src="img/07.jpg" alt="Pagina 7"></div>
+            <div class="swiper-slide"><img src="img/08.jpg" alt="Pagina 8"></div>
+        </div>
+    </div>
+
+    <!-- Pulsanti invisibili sopra le immagini per la navigazione -->
+    <div class="nav-zone nav-left" id="go-prev"></div>
+    <div class="nav-zone nav-right" id="go-next"></div>
+
+    <!-- Script per far funzionare lo scorrimento -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            loop: false, // Si ferma all'ultima immagine senza ricominciare
+            speed: 300,  // Velocità della transizione in millisecondi
+        });
+
+        // Intercettiamo il click sulle zone laterali per muovere le slide
+        document.getElementById('go-prev').addEventListener('click', () => swiper.slidePrev());
+        document.getElementById('go-next').addEventListener('click', () => swiper.slideNext());
+    </script>
+</body>
+</html>
